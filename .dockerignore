@@ -1,0 +1,15 @@
+.git
+.env
+data
+node_modules
+test
+*.log
+
+.env.*
+!.env.example
+*.sqlite*
+*.db
+*.db-*
+*.pem
+*.key
+release/

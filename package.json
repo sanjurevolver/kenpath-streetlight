@@ -1,0 +1,6 @@
+{
+  "name": "kenpath-streetlight", "version": "1.0.0", "private": true,
+  "description": "Tamil-first Chennai streetlight complaint workflow demo",
+  "type": "module", "engines": { "node": ">=22.13.0" },
+  "scripts": { "start": "node --env-file-if-exists=.env server.js", "test": "node --test test/*.test.js", "check": "node --check server.js && node --check public/app.js" }
+}

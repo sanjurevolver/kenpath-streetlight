@@ -1,0 +1,14 @@
+node_modules/
+.env
+data/
+*.log
+test-results/
+
+.env.*
+!.env.example
+*.sqlite*
+*.db
+*.db-*
+*.pem
+*.key
+release/
