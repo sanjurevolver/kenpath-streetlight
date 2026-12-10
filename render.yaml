@@ -1,0 +1,36 @@
+# PREPARED ONLY. Creating this service incurs hosting/disk charges.
+# No repository, service or deployment is created by this file alone.
+services:
+  - type: web
+    name: kenpath-streetlight
+    runtime: node
+    region: singapore
+    plan: starter
+    numInstances: 1
+    autoDeployTrigger: off
+    buildCommand: npm run check
+    startCommand: node server.js
+    healthCheckPath: /health
+    disk:
+      name: streetlight-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 22.23.4
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: DB_PATH
+        value: /var/data/streetlight.sqlite
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DEMO_USER
+        value: officer
+      - key: DEMO_PASSWORD
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4.1-mini
